@@ -1,0 +1,21 @@
+# Render Blueprint：把本仓库导入 Render 后会自动识别此文件，一键创建服务。
+# 仅需在 Render 控制台再手动加两个环境变量即可（见 README）。
+services:
+  - type: web
+    name: html-to-image
+    runtime: docker
+    plan: free                 # 免费层；如需稳定常驻可改 starter
+    region: singapore          # 新加坡，离国内较近；也可选 oregon/frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # PUBLIC_BASE_URL 部署后填你 Render 分配的域名（形如 https://xxx.onrender.com）
+      - key: PUBLIC_BASE_URL
+        value: https://your-app-name.onrender.com
+      # 可选：自保活，防止免费层休眠（默认开启）
+      - key: KEEPALIVE
+        value: "1"
+      # 可选：访问令牌。设了商道调用时要在 Header 带 Authorization: Bearer <token>
+      - key: ACCESS_TOKEN
+        value: ""

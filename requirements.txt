@@ -1,0 +1,5 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+# 注意：playwright 本体装在这里，浏览器内核随镜像自带，无需再 playwright install
+playwright==1.47.0
